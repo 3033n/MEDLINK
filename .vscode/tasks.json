@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "backend: install",
+      "type": "npm",
+      "script": "install",
+      "path": "backend",
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: seed",
+      "type": "npm",
+      "script": "seed",
+      "path": "backend",
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: dev",
+      "type": "npm",
+      "script": "dev",
+      "path": "backend",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: install",
+      "type": "npm",
+      "script": "install",
+      "path": "frontend",
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: dev",
+      "type": "npm",
+      "script": "dev",
+      "path": "frontend",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "project: install all",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "backend: install",
+        "frontend: install"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "project: run all",
+      "dependsOrder": "parallel",
+      "dependsOn": [
+        "backend: dev",
+        "frontend: dev"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
